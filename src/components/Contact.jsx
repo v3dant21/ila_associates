@@ -184,12 +184,18 @@ const Contact = () => {
         setSubmitted(true);
         setFormData({ name: '', email: '', service: '', message: '' });
       } else {
-        console.error("Form submission failed");
-        alert("Something went wrong. Please try again or email us directly.");
+        const errorData = await response.json().catch(() => ({}));
+        console.error("Form submission failed", errorData);
+        
+        if (errorData.message && errorData.message.includes("activation")) {
+          alert("Action Required: FormSubmit sent an activation email to alibhai.ali30@gmail.com. Please click the activation link in that email before the form can work.");
+        } else {
+          alert(`Error: ${errorData.message || "Something went wrong"}. Please check the console or email us directly.`);
+        }
       }
     } catch (error) {
       console.error("Error submitting form:", error);
-      alert("Something went wrong. Please try again or email us directly.");
+      alert("Network error: Something went wrong. Please check your internet connection and try again.");
     } finally {
       setIsSubmitting(false);
     }
