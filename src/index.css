@@ -94,3 +94,158 @@ button {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-primary);
 }
+
+/* =========================================
+   Responsive Utilities & Media Queries
+   ========================================= */
+
+/* Mobile Menu Styles */
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  cursor: pointer;
+  padding: 8px;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(61, 63, 67, 0.98);
+  backdrop-filter: blur(15px);
+  z-index: 100;
+  transition: right 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  padding: 80px 40px;
+}
+
+.mobile-menu.open {
+  right: 0;
+}
+
+.mobile-menu-close {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.mobile-menu-link {
+  font-size: 24px;
+  color: var(--color-text);
+  margin-bottom: 30px;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: color 0.2s;
+}
+
+.mobile-menu-link:hover {
+  color: var(--color-primary);
+}
+
+/* Base Responsive Grid (Replacing hardcoded grid templates) */
+.grid-responsive {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* Tablets & Small Laptops */
+@media (max-width: 992px) {
+  .hero-section {
+    padding: 120px 30px 60px !important;
+  }
+  .hero-heading {
+    font-size: clamp(32px, 5vw, 48px) !important;
+  }
+  .stats-container {
+    flex-wrap: wrap;
+    gap: 30px !important;
+  }
+}
+
+/* Mobile Phones */
+@media (max-width: 768px) {
+  /* Global Layout Overrides for Inline Styles */
+  section {
+    padding: 60px 20px !important;
+  }
+  
+  .grid-2col {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+  
+  .flex-col-mobile {
+    flex-direction: column !important;
+    gap: 30px !important;
+  }
+
+  /* Typography Overrides */
+  .logo-main {
+    font-size: 36px !important;
+  }
+  .logo-sub {
+    font-size: 14px !important;
+  }
+  h1, h2, .section-title {
+    font-size: 32px !important;
+    margin-bottom: 24px !important;
+  }
+  .bg-letter {
+    font-size: 120px !important;
+  }
+  .description-text {
+    font-size: 16px !important;
+    margin-bottom: 32px !important;
+  }
+
+  /* Specific Components */
+  .desktop-links {
+    display: none !important;
+  }
+  
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .nav-container {
+    padding: 15px 20px !important;
+  }
+
+  .button-group {
+    flex-direction: column;
+    width: 100%;
+  }
+  .button-group button {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .stats-container {
+    flex-direction: column;
+    gap: 24px !important;
+    margin-top: 40px !important;
+    border-top: none !important;
+    padding-top: 20px !important;
+  }
+  
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+  
+  .contact-input-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

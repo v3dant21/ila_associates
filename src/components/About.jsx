@@ -106,13 +106,13 @@ const About = () => {
   return (
     <section id="about" style={styles.section}>
       <div style={styles.largeLetter}>A</div>
-      <div style={styles.container}>
+      <div style={{...styles.container, gridTemplateColumns: undefined, gap: undefined}} className="grid-2col">
         <div>
           <div style={styles.label}>
             <div style={styles.line}></div>
             <span className="white-patti">About The Consultant</span>
           </div>
-          <h2 style={styles.heading}>
+          <h2 style={styles.heading} className="section-title">
             Unwavering Dedication to <br />
             <span style={styles.em}>Financial Integrity.</span>
           </h2>

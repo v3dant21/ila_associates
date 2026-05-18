@@ -87,13 +87,13 @@ const Footer = () => {
 
   return (
     <footer style={styles.footer}>
-      <div style={styles.container}>
+      <div style={{...styles.container, gridTemplateColumns: undefined}} className="footer-grid">
         <div>
           <div style={styles.logoContainer}>
             <Scale style={styles.logoIcon} size={42} />
             <div style={styles.logoTextContainer}>
-              <span style={styles.logoMain}>ILA ASSOCIATES</span>
-              <span style={styles.logoSub}>Tax Consultation Firm</span>
+              <span style={styles.logoMain} className="logo-main">ILA ASSOCIATES</span>
+              <span style={styles.logoSub} className="logo-sub">Tax Consultation Firm</span>
             </div>
           </div>
           <p style={{ fontSize: '14px', color: 'var(--color-text-muted)', lineHeight: 1.7, marginTop: '20px' }}>

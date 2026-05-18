@@ -209,7 +209,7 @@ const Contact = () => {
           <span style={styles.em}>Worth Having.</span>
         </h2>
 
-        <div style={styles.grid}>
+        <div style={{...styles.grid, gridTemplateColumns: undefined}} className="grid-2col">
           {/* Left Column - Contact Info */}
           <div>
             <div style={styles.infoSection}>
@@ -280,7 +280,7 @@ const Contact = () => {
                 </div>
                 <div style={{ height: 1, background: 'linear-gradient(90deg, var(--color-primary), transparent)', marginBottom: 8 }}></div>
 
-                <div style={styles.inputGrid}>
+                <div style={{...styles.inputGrid, gridTemplateColumns: undefined}} className="contact-input-grid">
                   <div style={styles.inputGroup}>
                     <label style={styles.label}>Full Name *</label>
                     <input 

@@ -136,9 +136,9 @@ const Hero = () => {
   };
 
   return (
-    <section style={styles.section} className="animate-fade-in">
+    <section style={styles.section} className="animate-fade-in hero-section">
       <div style={styles.bgElement}></div>
-      <div style={styles.largeLetter}>I</div>
+      <div style={styles.largeLetter} className="bg-letter">I</div>
 
       <div style={styles.container}>
         <h1 style={styles.label} className="stagger-1">
@@ -146,16 +146,16 @@ const Hero = () => {
           ILA Associates - Tax Consultants in Noida
         </h1>
 
-        <h2 style={styles.heading} className="stagger-2">
+        <h2 style={styles.heading} className="stagger-2 hero-heading section-title">
           Tax Consultants & <br />
           <span style={styles.em}>Financial Advisory Services.</span>
         </h2>
 
-        <p style={styles.description} className="stagger-3">
+        <p style={styles.description} className="stagger-3 description-text">
           ILA Associates is a professional tax and financial consulting firm providing GST filing, income tax return services, accounting, auditing, and business compliance solutions. GST Services in Delhi NCR.
         </p>
 
-        <div style={styles.buttonGroup} className="stagger-4">
+        <div style={styles.buttonGroup} className="stagger-4 button-group">
           <button
             style={styles.btnPrimary}
             onClick={() => scrollTo('contact')}
@@ -174,7 +174,7 @@ const Hero = () => {
           </button>
         </div>
 
-        <div style={styles.statsContainer} className="stagger-4">
+        <div style={styles.statsContainer} className="stagger-4 stats-container">
           <div style={styles.statBox}>
             <span style={styles.statValue}>100%</span>
             <span style={styles.statLabel}>Compliance Focus</span>

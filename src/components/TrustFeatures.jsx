@@ -79,7 +79,7 @@ const TrustFeatures = () => {
           <span className="white-patti">Our Principles</span>
         </div>
         
-        <div style={styles.grid}>
+        <div style={{...styles.grid, gridTemplateColumns: undefined}} className="grid-responsive">
           {principles.map((p, i) => (
             <div key={i}>
               <div style={styles.itemLine}></div>

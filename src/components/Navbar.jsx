@@ -97,12 +97,12 @@ const Navbar = () => {
 
   return (
     <nav style={styles.nav}>
-      <div style={styles.container}>
+      <div style={styles.container} className="nav-container">
         <div style={styles.logoContainer} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
           <Scale style={styles.logoIcon} size={42} />
           <div style={styles.logoTextContainer}>
-            <h1 style={styles.logoMain}>ILA ASSOCIATES</h1>
-            <span style={styles.logoSub}>Tax Consultation Firm</span>
+            <h1 style={styles.logoMain} className="logo-main">ILA ASSOCIATES</h1>
+            <span style={styles.logoSub} className="logo-sub">Tax Consultation Firm</span>
           </div>
         </div>
 
@@ -121,6 +121,28 @@ const Navbar = () => {
               e.target.style.backgroundColor = 'transparent';
               e.target.style.color = 'var(--color-primary)';
             }}
+          >
+            Client Portal
+          </button>
+        </div>
+        
+        <button className="mobile-menu-btn" onClick={() => setMobileMenuOpen(true)}>
+          <Menu size={28} />
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      <div className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`}>
+        <button className="mobile-menu-close" onClick={() => setMobileMenuOpen(false)}>
+          <X size={32} />
+        </button>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginTop: '60px' }}>
+          <span className="mobile-menu-link" onClick={() => { scrollTo('services'); setMobileMenuOpen(false); }}>Services</span>
+          <span className="mobile-menu-link" onClick={() => { scrollTo('about'); setMobileMenuOpen(false); }}>About Firm</span>
+          <span className="mobile-menu-link" onClick={() => { scrollTo('trust'); setMobileMenuOpen(false); }}>Why Us</span>
+          <button 
+            style={{...styles.cta, width: '100%', marginTop: '20px'}} 
+            onClick={() => { scrollTo('contact'); setMobileMenuOpen(false); }}
           >
             Client Portal
           </button>

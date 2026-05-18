@@ -141,7 +141,7 @@ const Services = () => {
           </h2>
         </div>
 
-        <div style={styles.grid}>
+        <div style={{...styles.grid, display: undefined, gridTemplateColumns: undefined}} className="grid-responsive">
           {services.map((service, index) => (
             <div 
               key={index} 
