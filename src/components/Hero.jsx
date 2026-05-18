@@ -141,18 +141,18 @@ const Hero = () => {
       <div style={styles.largeLetter}>I</div>
 
       <div style={styles.container}>
-        <div style={styles.label} className="stagger-1">
+        <h1 style={styles.label} className="stagger-1">
           <div style={styles.line}></div>
-          Expert Tax & Legal Advisory
-        </div>
+          ILA Associates - Tax Consultants in Noida
+        </h1>
 
-        <h4 style={styles.heading} className="stagger-2">
-          Strategic Compliance <br />
-          for <span style={styles.em}>Modern Growth.</span>
-        </h4>
+        <h2 style={styles.heading} className="stagger-2">
+          Tax Consultants & <br />
+          <span style={styles.em}>Financial Advisory Services.</span>
+        </h2>
 
         <p style={styles.description} className="stagger-3">
-          Comprehensive tax consultation, firm registration, and accounting services designed to ensure full compliance and optimize your financial structure.
+          ILA Associates is a professional tax and financial consulting firm providing GST filing, income tax return services, accounting, auditing, and business compliance solutions. GST Services in Delhi NCR.
         </p>
 
         <div style={styles.buttonGroup} className="stagger-4">

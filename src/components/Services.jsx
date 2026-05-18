@@ -6,38 +6,38 @@ const Services = () => {
 
   const services = [
     {
-      title: "Income Tax",
+      title: "Income Tax Return (ITR)",
       desc: "Comprehensive ITR filing and planning for individuals and businesses, maximizing returns while ensuring absolute compliance.",
       icon: <FileSignature size={28} />,
       num: "01"
     },
     {
-      title: "GST Registration & Return",
+      title: "GST Filing",
       desc: "End-to-end GST support, from initial registration to regular return filing and audit preparation.",
       icon: <Landmark size={28} />,
       num: "02"
     },
     {
-      title: "Company Registration",
+      title: "Business Registration",
       desc: "Seamless incorporation services for Private Limited, LLP, and OPC, laying a solid legal foundation for your venture.",
       icon: <Building2 size={28} />,
       num: "03"
     },
     {
-      title: "Firm Registration",
-      desc: "Expert assistance with Partnership Firm and Proprietorship registrations, obtaining all necessary licenses.",
+      title: "Tax Consultation",
+      desc: "Expert tax planning and assistance with firm registrations, ensuring optimal tax structuring.",
       icon: <Store size={28} />,
       num: "04"
     },
     {
-      title: "TDS Return",
-      desc: "Accurate calculation and timely filing of TDS returns to prevent penalties and ensure vendor compliance.",
+      title: "Accounting Services",
+      desc: "Accurate bookkeeping, TDS returns, and financial reporting to maintain the financial health of your business.",
       icon: <FileSpreadsheet size={28} />,
       num: "05"
     },
     {
-      title: "Audit & Accounting",
-      desc: "Rigorous statutory audits and meticulous bookkeeping services maintaining the financial integrity of your business.",
+      title: "Financial Advisory",
+      desc: "Rigorous statutory audits and strategic financial advisory to guide your business growth and integrity.",
       icon: <Calculator size={28} />,
       num: "06"
     }
