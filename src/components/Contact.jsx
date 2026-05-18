@@ -164,34 +164,29 @@ const Contact = () => {
     setIsSubmitting(true);
     
     try {
-      const response = await fetch("https://formsubmit.co/ajax/alibhai.ali30@gmail.com", {
+      const scriptURL = "https://script.google.com/macros/s/AKfycbxv0NI7IcDI8orS9xG20CFDnCCJbQs-Hl4r0gKo5DPcfaCsKcQruf4YBdjCqjrzGYgEEg/exec";
+      
+      const response = await fetch(scriptURL, {
         method: "POST",
         headers: { 
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          'Content-Type': 'text/plain;charset=utf-8',
         },
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
           service: formData.service,
-          message: formData.message,
-          _subject: "New Inquiry from ILA Associates Website",
-          _template: "table"
+          message: formData.message
         })
       });
       
-      if (response.ok) {
+      const data = await response.json().catch(() => ({}));
+      
+      if (data.status === "success" || response.ok) {
         setSubmitted(true);
         setFormData({ name: '', email: '', service: '', message: '' });
       } else {
-        const errorData = await response.json().catch(() => ({}));
-        console.error("Form submission failed", errorData);
-        
-        if (errorData.message && errorData.message.includes("activation")) {
-          alert("Action Required: FormSubmit sent an activation email to alibhai.ali30@gmail.com. Please click the activation link in that email before the form can work.");
-        } else {
-          alert(`Error: ${errorData.message || "Something went wrong"}. Please check the console or email us directly.`);
-        }
+        console.error("Form submission failed", data);
+        alert(`Error: ${data.error || "Something went wrong"}. Please try again or email us directly.`);
       }
     } catch (error) {
       console.error("Error submitting form:", error);
@@ -291,10 +286,11 @@ const Contact = () => {
                     <input 
                       style={styles.input} 
                       type="text" 
+                      name="name"
                       required 
-                      value={formData.name}
-                      onChange={e => setFormData({...formData, name: e.target.value})}
                       placeholder="Jane Doe"
+                      value={formData.name}
+                      onChange={(e) => setFormData({...formData, name: e.target.value})}
                     />
                   </div>
                   <div style={styles.inputGroup}>
@@ -302,10 +298,11 @@ const Contact = () => {
                     <input 
                       style={styles.input} 
                       type="email" 
+                      name="email"
                       required 
-                      value={formData.email}
-                      onChange={e => setFormData({...formData, email: e.target.value})}
                       placeholder="jane@example.com"
+                      value={formData.email}
+                      onChange={(e) => setFormData({...formData, email: e.target.value})}
                     />
                   </div>
                 </div>
@@ -314,9 +311,10 @@ const Contact = () => {
                   <label style={styles.label}>Service of Interest *</label>
                   <select 
                     style={styles.input} 
+                    name="service"
                     required
                     value={formData.service}
-                    onChange={e => setFormData({...formData, service: e.target.value})}
+                    onChange={(e) => setFormData({...formData, service: e.target.value})}
                   >
                     <option value="" style={{backgroundColor: 'var(--color-bg-secondary)'}}>Select a service...</option>
                     <option value="itr" style={{backgroundColor: 'var(--color-bg-secondary)'}}>Income Tax & ITR Filing</option>
@@ -332,9 +330,10 @@ const Contact = () => {
                   <label style={styles.label}>How can we help?</label>
                   <textarea 
                     style={styles.textarea}
-                    value={formData.message}
-                    onChange={e => setFormData({...formData, message: e.target.value})}
+                    name="message"
                     placeholder="Briefly describe your requirements..."
+                    value={formData.message}
+                    onChange={(e) => setFormData({...formData, message: e.target.value})}
                   />
                 </div>
 
@@ -349,7 +348,7 @@ const Contact = () => {
                   onMouseOver={e => !isSubmitting && (e.target.style.backgroundColor = 'var(--color-primary-dark)')}
                   onMouseOut={e => !isSubmitting && (e.target.style.backgroundColor = 'var(--color-primary)')}
                 >
-                  {isSubmitting ? 'Sending...' : 'Submit Inquiry'}
+                  {isSubmitting ? 'Submitting...' : 'Submit Inquiry'}
                 </button>
               </form>
             )}
