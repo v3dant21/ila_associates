@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://associatesila.vercel.app/sitemap.xml
+Sitemap: https://ila-associates.vercel.app/sitemap.xml
